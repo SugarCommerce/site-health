@@ -195,6 +195,36 @@ final class SiteHealth {
 	}
 
 	/**
+	 * What Site Health's Info tab copies, as text: WordPress, the server,
+	 * the plugins and each plugin's own section -- for pasting to whoever
+	 * is helping, a person or an agent.
+	 *
+	 * Core's own report (WP_Debug_Data), so it is the same text the Info
+	 * tab's Copy button gives. Values core marks private -- keys, paths
+	 * of a kind -- are left out, as core leaves them out.
+	 *
+	 * @return string Empty where core's report cannot be built.
+	 * @since 1.0.0
+	 */
+	public static function report(): string {
+		if ( ! class_exists( 'WP_Debug_Data' ) && defined( 'ABSPATH' ) && is_readable( ABSPATH . 'wp-admin/includes/class-wp-debug-data.php' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-debug-data.php';
+		}
+
+		foreach ( [ 'update.php', 'misc.php', 'plugin.php', 'file.php' ] as $include ) {
+			if ( defined( 'ABSPATH' ) && is_readable( ABSPATH . 'wp-admin/includes/' . $include ) ) {
+				require_once ABSPATH . 'wp-admin/includes/' . $include;
+			}
+		}
+
+		if ( ! class_exists( 'WP_Debug_Data' ) || ! method_exists( 'WP_Debug_Data', 'format' ) ) {
+			return '';
+		}
+
+		return (string) \WP_Debug_Data::format( \WP_Debug_Data::debug_data(), 'debug' );
+	}
+
+	/**
 	 * Where the Status tab is.
 	 *
 	 * @return string
