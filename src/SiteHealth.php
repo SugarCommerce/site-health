@@ -221,7 +221,17 @@ final class SiteHealth {
 			return '';
 		}
 
-		return (string) \WP_Debug_Data::format( \WP_Debug_Data::debug_data(), 'debug' );
+		$report = (string) \WP_Debug_Data::format( \WP_Debug_Data::debug_data(), 'debug' );
+
+		// Core fences it in backticks for a forum post, and its folder
+		// sizes are filled in later by the Info tab's own script: "loading…"
+		// says nothing to whoever reads a copy.
+		$lines = array_filter(
+			explode( "\n", trim( $report, "` \n" ) ),
+			static fn( string $line ): bool => 1 !== preg_match( '/:\s*loading\.\.\.$/', $line )
+		);
+
+		return trim( implode( "\n", $lines ) );
 	}
 
 	/**
