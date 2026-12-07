@@ -17,8 +17,6 @@ use WP_Error;
 use WP_REST_Request;
 
 /**
- * Trait Checks
- *
  * The plugin's checks on the Site Health status screen: added to core's list, run, and answered over REST when async.
  *
  * An async check is answered by this plugin's own REST route, asked with

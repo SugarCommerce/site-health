@@ -15,8 +15,6 @@ namespace SugarCommerce\SiteHealth\Traits\SiteHealth;
 use SugarCommerce\SiteHealth\Info;
 
 /**
- * Trait InfoSection
- *
  * The plugin's section on the Site Health Info screen, and in the copied debug report.
  *
  * @since 1.0.0
