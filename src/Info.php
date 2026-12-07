@@ -321,6 +321,7 @@ final class Info {
 	 * @param int|string|null $time A Unix time or a UTC date.
 	 *
 	 * @return int|null
+	 * @since 1.0.0
 	 */
 	private static function timestamp( int|string|null $time ): ?int {
 		if ( is_int( $time ) ) {
@@ -353,6 +354,7 @@ final class Info {
 	 * @param int $timestamp A Unix time.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function ago( int $timestamp ): string {
 		$now = time();
@@ -370,6 +372,7 @@ final class Info {
 	 * @param string $name The table's full name.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function table_exists( string $name ): bool {
 		global $wpdb;

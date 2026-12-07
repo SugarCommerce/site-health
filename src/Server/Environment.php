@@ -86,6 +86,7 @@ final class Environment {
 	 * Which kind of site this is.
 	 *
 	 * @return string One of the class constants.
+	 * @since 1.0.0
 	 */
 	public static function type(): string {
 		$type = function_exists( 'wp_get_environment_type' ) ? (string) wp_get_environment_type() : self::declared();
@@ -101,6 +102,7 @@ final class Environment {
 	 * Whether this is somebody's own machine.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_local(): bool {
 		return self::LOCAL === self::type();
@@ -110,6 +112,7 @@ final class Environment {
 	 * Whether this is a staging copy.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_staging(): bool {
 		return self::STAGING === self::type();
@@ -119,6 +122,7 @@ final class Environment {
 	 * Whether this is a development site.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_development(): bool {
 		return self::DEVELOPMENT === self::type();
@@ -128,6 +132,7 @@ final class Environment {
 	 * Whether this is the live site.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_production(): bool {
 		return self::PRODUCTION === self::type();
@@ -145,6 +150,7 @@ final class Environment {
 	 * @param string $host The host, with or without a port.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_local_host( string $host ): bool {
 		$host = strtolower( trim( $host ) );
@@ -173,6 +179,7 @@ final class Environment {
 	 * `WP_DEBUG` as the last sign of a development site.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function guess(): string {
 		$hosts = array_unique(
@@ -218,6 +225,7 @@ final class Environment {
 	 * environment.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function was_declared(): bool {
 		return '' !== self::setting( 'WP_ENVIRONMENT_TYPE' );
@@ -228,6 +236,7 @@ final class Environment {
 	 * WordPress is not loaded.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function declared(): string {
 		$type = self::setting( 'WP_ENVIRONMENT_TYPE' );
@@ -241,6 +250,7 @@ final class Environment {
 	 * @param string $name The name.
 	 *
 	 * @return string Empty when unset.
+	 * @since 1.0.0
 	 */
 	private static function setting( string $name ): string {
 		$value = defined( $name ) ? constant( $name ) : getenv( $name );

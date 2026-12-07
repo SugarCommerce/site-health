@@ -33,6 +33,7 @@ final class Disk {
 	 * @return array{total: float, free: float, used: float, percent: float}|null
 	 *         Null when the folder is missing or the host will not say.
 	 *         `percent` is how full it is, 0 to 100.
+	 * @since 1.0.0
 	 */
 	public static function space( string $dir = ABSPATH ): ?array {
 		if ( ! is_dir( $dir ) ) {
@@ -56,6 +57,7 @@ final class Disk {
 	 * @param string     $dir      The folder.
 	 *
 	 * @return bool False when the host will not say.
+	 * @since 1.0.0
 	 */
 	public static function has_space( int|string $required, string $dir = ABSPATH ): bool {
 		$free = @disk_free_space( $dir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- open_basedir warns; false is the answer.
@@ -73,6 +75,7 @@ final class Disk {
 	 * Whether the server runs Windows.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_windows(): bool {
 		return 'Windows' === PHP_OS_FAMILY;
@@ -82,6 +85,7 @@ final class Disk {
 	 * Whether the server runs Linux.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_linux(): bool {
 		return 'Linux' === PHP_OS_FAMILY;
@@ -91,6 +95,7 @@ final class Disk {
 	 * Whether the server runs macOS.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_macos(): bool {
 		return 'Darwin' === PHP_OS_FAMILY;
@@ -106,6 +111,7 @@ final class Disk {
 	 * @param float $free  Bytes.
 	 *
 	 * @return array{total: float, free: float, used: float, percent: float}
+	 * @since 1.0.0
 	 */
 	private static function figures( float $total, float $free ): array {
 		$used = $total - $free;

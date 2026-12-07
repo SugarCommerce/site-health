@@ -136,6 +136,7 @@ final class Result {
 	 * @param string|array|null $actions     What to do; null to leave it to the plugin.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	private static function make( string $status, string $label, string $description, string|array|null $actions ): array {
 		$result = [
@@ -212,6 +213,7 @@ final class Result {
 	 * @param array<string, mixed> $action url, label.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function link( array $action ): string {
 		$url   = (string) ( $action['url'] ?? '' );
@@ -228,6 +230,7 @@ final class Result {
 	 * The tags a description or an action may carry.
 	 *
 	 * @return array<string, array<string, bool>>
+	 * @since 1.0.0
 	 */
 	private static function allowed(): array {
 		return [

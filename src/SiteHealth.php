@@ -249,6 +249,7 @@ final class SiteHealth {
 	 *
 	 * @param string               $id     The plugin's id.
 	 * @param array<string, mixed> $config See register().
+	 * @since 1.0.0
 	 */
 	private function __construct( string $id, array $config ) {
 		$this->id      = $id;
@@ -295,6 +296,7 @@ final class SiteHealth {
 	 * @param string $test With or without it.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function short( string $test ): string {
 		$prefix = $this->id . '_';
@@ -308,6 +310,7 @@ final class SiteHealth {
 	 * @param string $value Anything.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function slug( string $value ): string {
 		return trim( (string) preg_replace( '/[^a-z0-9]+/', '-', strtolower( $value ) ), '-' );

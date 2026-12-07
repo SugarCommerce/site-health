@@ -205,6 +205,7 @@ trait Checks {
 	 * @param array<string, mixed> $result What the check answered.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	private function dress( string $test, array $result ): array {
 		$status = in_array( $result['status'] ?? '', Result::STATUSES, true ) ? $result['status'] : 'recommended';
