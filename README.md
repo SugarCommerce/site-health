@@ -242,7 +242,7 @@ Apache modules, X-Sendfile) is network's `Server`, beside the request headers.
 ## Requirements
 
 * PHP 8.3 or later
-* WordPress 7.1 or later
+* WordPress 7.2 or later
 * `sugarcommerce/network`, for `Server\Environment`'s address checks
 
 ## License
